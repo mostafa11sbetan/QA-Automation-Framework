@@ -53,6 +53,12 @@ python -m pytest -v --html=reports/report.html --self-contained-html --screensho
 
 Use `--headed` to see browser execution, `-m api` for API tests only, or `-m "not api"` for browser tests only. Open `reports/report.html` in your browser.
 
+## Continuous integration
+
+[![QA tests](https://github.com/mostafa11sbetan/QA-Automation-Framework/actions/workflows/qa.yml/badge.svg)](https://github.com/mostafa11sbetan/QA-Automation-Framework/actions/workflows/qa.yml)
+
+GitHub Actions runs the suite on pushes to main and pull requests, or manually via **Actions → QA tests → Run workflow**. Download the `qa-test-results` artifact from a completed run to inspect HTML and JUnit reports and available failure traces.
+
 ## Learning and attribution
 
 This is a practice scaffold built with AI assistance for hands-on learning, execution, debugging and extension by the repository owner. No professional QA experience or confirmed pass rate is implied. Demo credentials are public and no real customer data is used.
