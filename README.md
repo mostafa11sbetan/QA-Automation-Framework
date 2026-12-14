@@ -1,18 +1,28 @@
 # QA Automation Framework
 
-A learning project for web test automation using Python, Pytest and Playwright. The target is [SauceDemo](https://www.saucedemo.com/), a public application intended for testing practice.
+An AI-assisted learning portfolio project for practicing automated software testing using Python, Playwright, Pytest and Requests. Tests use two public training services: [SauceDemo](https://www.saucedemo.com/) for UI and [JSONPlaceholder](https://jsonplaceholder.typicode.com/) for REST API testing.
 
-## Phase 1 — Login testing
+## Coverage
 
-| Scenario | Expected result |
-| --- | --- |
-| Valid credentials | Inventory page opens |
-| Wrong password | Credentials error |
-| Locked account | Locked account error |
-| Empty username | Username required |
-| Empty password | Password required |
+| Area | Cases |
+| --- | ---: |
+| Login (positive and negative) | 5 |
+| Inventory and sorting | 3 |
+| Shopping cart | 2 |
+| Checkout and required fields | 4 |
+| REST API status codes and response data | 4 |
+| **Total** | **18** |
 
-Five test cases are defined. Runtime results have not yet been verified.
+See the [test plan](docs/test-plan.md). Test cases are implemented; execution results must be verified locally or in CI. JSONPlaceholder simulates writes and does not persist new posts.
+
+## Design
+
+- Page Object Model for reusable UI interactions
+- Pytest fixtures for isolated test setup
+- Parameterized negative test scenarios
+- Playwright assertions and stable data-test locators
+- API response status and payload checks
+- HTML reports and failure screenshots/traces
 
 ## Run locally
 
@@ -24,37 +34,25 @@ cd QA-Automation-Framework
 python -m venv .venv
 ```
 
-Activate the environment on Windows PowerShell:
+Windows PowerShell (activation is optional; commands below call the venv directly):
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\python.exe -m pytest -v --html=reports/report.html --self-contained-html --screenshot=only-on-failure --tracing=retain-on-failure
 ```
 
-Or on macOS/Linux:
+macOS/Linux:
 
 ```bash
 source .venv/bin/activate
-```
-
-Then run:
-
-```bash
 python -m pip install -r requirements.txt
 python -m playwright install chromium
-python -m pytest -v --headed
+python -m pytest -v --html=reports/report.html --self-contained-html --screenshot=only-on-failure --tracing=retain-on-failure
 ```
 
-Remove `--headed` to run without opening a visible browser.
+Use `--headed` to see browser execution, `-m api` for API tests only, or `-m "not api"` for browser tests only. Open `reports/report.html` in your browser.
 
-## Learning goals
+## Learning and attribution
 
-Practice positive and negative testing, parameterized test cases, stable element locators, and assertions. The initial scaffold is AI-assisted and intended for hands-on study and verification.
-
-## Planned phases
-
-- Inventory and cart workflows
-- Checkout validation
-- API testing
-- CI and test reports
-
-The credentials in the login tests are publicly supplied demo credentials.
+This is a practice scaffold built with AI assistance for hands-on learning, execution, debugging and extension by the repository owner. No professional QA experience or confirmed pass rate is implied. Demo credentials are public and no real customer data is used.
